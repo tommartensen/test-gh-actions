@@ -46,7 +46,8 @@ jobs:
           --dry-run=false \
           --org "${GITHUB_REPOSITORY_OWNER}" \
           --repo "${REPO}" \
-          --reviewer-login "github-actions[bot]" | tee -a "${GITHUB_STEP_SUMMARY}"
+          --reviewer-login "github-actions[bot]" \
+          2>&1 | tee -a "${GITHUB_STEP_SUMMARY}"
           relacs_status="${PIPESTATUS[0]}"
           set -e
           echo '```' | tee -a "${GITHUB_STEP_SUMMARY}"
