@@ -35,6 +35,7 @@ jobs:
           JIRA_TOKEN: ${{ secrets.JIRA_TOKEN }}
         run: |
           set -uo pipefail
+          echo "```" | tee -a "${GITHUB_STEP_SUMMARY}"
           # Extract the repository name from the full repository path
           REPO="${GITHUB_REPOSITORY##*/}"
           echo "# Release branch PR check results" | tee -a "${GITHUB_STEP_SUMMARY}"
@@ -44,3 +45,4 @@ jobs:
           --repo "${REPO}" \
           --reviewer-login "github-actions[bot]" \
           2>&1 | tee -a "${GITHUB_STEP_SUMMARY}"
+          echo "```" | tee -a "${GITHUB_STEP_SUMMARY}"
