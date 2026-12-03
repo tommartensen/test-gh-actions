@@ -34,15 +34,21 @@ jobs:
           JIRA_EMAIL: ${{ secrets.JIRA_USER }}
           JIRA_TOKEN: ${{ secrets.JIRA_TOKEN }}
         run: |
-          set -uo pipefail
+          set -euo pipefail
+          echo "# Release branch PR check results" | tee -a "${GITHUB_STEP_SUMMARY}"
           echo '```' | tee -a "${GITHUB_STEP_SUMMARY}"
           # Extract the repository name from the full repository path
           REPO="${GITHUB_REPOSITORY##*/}"
-          echo "# Release branch PR check results" | tee -a "${GITHUB_STEP_SUMMARY}"
+          # Disable errexit so the closing fence is written even when relacs fails;
+          # PIPESTATUS[0] preserves relacs's exit code from the pipeline.
+          set +e
           relacs github check-release-pr \
           --dry-run=false \
           --org "${GITHUB_REPOSITORY_OWNER}" \
           --repo "${REPO}" \
           --reviewer-login "github-actions[bot]" \
           2>&1 | tee -a "${GITHUB_STEP_SUMMARY}"
+          relacs_status="${PIPESTATUS[0]}"
+          set -e
           echo '```' | tee -a "${GITHUB_STEP_SUMMARY}"
+          exit "${relacs_status}"
