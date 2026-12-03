@@ -44,8 +44,6 @@ jobs:
       - name: Install relacs
         id: install-relacs
         uses: stackrox/actions/release/install-relacs@5f4863a601c6de23bfafd42ce1912ad498a75c25 # ratchet:stackrox/actions/release/install-relacs@v1
-        with:
-          version: v0.0.15+check-release-pr
 
       - name: Check release branch PR
         env:
