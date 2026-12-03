@@ -43,10 +43,10 @@ jobs:
           # PIPESTATUS[0] preserves relacs's exit code from the pipeline.
           set +e
           relacs github check-release-pr \
-          --dry-run=false \
-          --org "${GITHUB_REPOSITORY_OWNER}" \
-          --repo "${REPO}" \
-          --reviewer-login "github-actions[bot]" \
+            --dry-run=false \
+            --org "${GITHUB_REPOSITORY_OWNER}" \
+            --repo "${REPO}" \
+            --reviewer-login "github-actions[bot]" \
           2>&1 | tee -a "${GITHUB_STEP_SUMMARY}"
           relacs_status="${PIPESTATUS[0]}"
           set -e
